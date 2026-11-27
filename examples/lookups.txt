@@ -1,0 +1,3 @@
+# Made-up example runs. Figures are illustrative, not measurements.
+gleam run -- estimate --people 1000 --found 70
+gleam run -- estimate --people 5000 --found 60 --verify 100 --unknown 10 --mobiles 20 --from-search --team 3

@@ -1,0 +1,13 @@
+name = "email_finder_credit_cost"
+version = "1.0.0"
+description = "Credit calculator for finding work emails with Hunter or Prospeo, using the billing rules of a published comparison."
+licences = ["MIT"]
+repository = { type = "github", user = "jaizendra-netizen", repo = "email-finder-credit-cost" }
+links = [{ title = "Website", href = "https://www.onegtmlab.dev/tool-directory/compare/hunter-vs-prospeo" }]
+
+[dependencies]
+gleam_stdlib = ">= 1.0.0 and < 2.0.0"
+argv = ">= 1.0.0 and < 2.0.0"
+
+[dev_dependencies]
+gleeunit = ">= 1.0.0 and < 2.0.0"
