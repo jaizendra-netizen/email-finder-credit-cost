@@ -1,0 +1,10 @@
+{
+  "name": "email-finder-credit-cost",
+  "description": "Gleam CLI that counts the credits to find work emails on Hunter or Prospeo: finds, verifies, mobiles, search pages, bulk calls and Starter plan price by team size.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>email-finder-credit-cost | OneGTMLab</title>
+<meta name="description" content="Gleam CLI that counts the credits to find work emails on Hunter or Prospeo: finds, verifies, mobiles, search pages, bulk calls and Starter plan price by team size.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">email-finder-credit-cost</h1>
+<p dir="auto">A small Gleam command-line calculator for the question behind the comparison<br>
+<a href="https://www.onegtmlab.dev/tool-directory/compare/hunter-vs-prospeo">Hunter vs Prospeo: Email Finder API, Credits and Limits</a>:<br>
+how many credits does it take to find work emails for my list on each tool?</p>
+<p dir="auto">It uses only the billing rules that page states, <strong>read 25 Oct 2026 (USD)</strong>. Vendors change prices, so check their own<br>
+pricing before you buy. Gleam 1.x on Erlang/OTP, one dependency (<code class="notranslate">argv</code>).</p>
+<h2 dir="auto">What it does</h2>
+<p dir="auto">The page says both tools charge 1 credit per email found and nothing on a miss, and where they differ:</p>
+<ul dir="auto">
+<li>Hunter: verification costs 0.5 credit and an unknown result is free; there is no phone finder; Starter is $49 a month<br>
+billed monthly or $34 billed yearly, with unlimited users on one credit pool.</li>
+<li>Prospeo: a mobile costs 10 credits with the email included; a search costs 1 credit per page of 25 results; bulk<br>
+enrichment takes up to 50 records per call; Starter is $49 per user a month billed monthly or $37 billed yearly.</li>
+</ul>
+<p dir="auto">Give it a list size and your own estimates of the hit rate, the share you verify, the share of unknown verifications and the<br>
+share you want mobiles for, and it prints the credits each tool would use and the Starter plan price for your team size.<br>
+Credits included in each plan are not part of what the page compares, so they are not modelled.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">gleam run -- estimate --people 1000 --found 70
+gleam run -- estimate --people 5000 --found 60 --unknown 10 --mobiles 20 --from-search --team 3
+gleam run -- rules</pre></div>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">gleam <span class="pl-c1">test</span></pre></div>
+<p dir="auto">The tests check each rule above (for example 1,000 lookups at a 70% hit rate: 700 credits to find on either tool, 350<br>
+credits to verify on Hunter; 10% mobiles on Prospeo: 700 mobile credits plus 630 email credits; 3 seats: $147 against a<br>
+flat $49). All counts and rates in <code class="notranslate">examples/</code> are made up. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/email-finder-credit-cost">github.com/jaizendra-netizen/email-finder-credit-cost</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
